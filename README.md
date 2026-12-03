@@ -53,6 +53,8 @@ gh attestation verify tbunread-x86_64-unknown-linux-musl.tar.gz --repo eikendev/
 
 tbunread only processes accounts you explicitly link. Create a `tbunread` directory inside your Thunderbird profile's `ImapMail` directory, then add symlinks to each IMAP account directory. (POP3 is not supported.)
 
+The Thunderbird home is looked up at `$XDG_CONFIG_HOME/thunderbird` (default `~/.config/thunderbird`) first, then at the legacy `~/.thunderbird`. The first one containing a `profiles.ini` is used.
+
 Example layout:
 
 ```bash

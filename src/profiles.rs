@@ -5,11 +5,26 @@ use ini::Ini;
 use log::{debug, error};
 use std::path::PathBuf;
 
+/// Candidate Thunderbird home directories, in order of preference: the
+/// XDG location used by newer builds, then the legacy `~/.thunderbird`.
+fn thunderbird_home_candidates() -> Vec<PathBuf> {
+    let xdg = dirs::config_dir().map(|d| d.join("thunderbird"));
+    let legacy = dirs::home_dir().map(|d| d.join(".thunderbird"));
+    xdg.into_iter().chain(legacy).collect()
+}
+
 pub fn get_thunderbird_home() -> Result<PathBuf> {
-    if let Some(home_dir) = dirs::home_dir() {
-        return Ok(home_dir.join(".thunderbird"));
+    let candidates = thunderbird_home_candidates();
+    if candidates.is_empty() {
+        bail!("Unable to get user home directory");
     }
-    bail!("Unable to get user home directory");
+
+    if let Some(home) = candidates.iter().find(|d| d.join("profiles.ini").is_file()) {
+        return Ok(home.clone());
+    }
+
+    let tried: Vec<String> = candidates.iter().map(|d| d.display().to_string()).collect();
+    bail!("Unable to find profiles.ini in any of: {}", tried.join(", "));
 }
 
 fn process_sections(file: Ini) -> Result<PathBuf> {
