@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.0.13](https://github.com/eikendev/tbunread/compare/v0.0.12...v0.0.13) (2026-12-05)
+
+
+### Bug Fixes
+
+* look up thunderbird home in xdg config dir ([abbe49b](https://github.com/eikendev/tbunread/commit/abbe49b50817d41ad1232125bb934da893acff0f))
+
+
+### Build
+
+* **actions:** bump zizmorcore/zizmor-action ([#10](https://github.com/eikendev/tbunread/issues/10)) ([19eac5f](https://github.com/eikendev/tbunread/commit/19eac5f887a5bee00e0ca4324fb77463740d0d46))
+* **actions:** bump zizmorcore/zizmor-action ([#11](https://github.com/eikendev/tbunread/issues/11)) ([fca9d13](https://github.com/eikendev/tbunread/commit/fca9d139a79733116452385641ffbdbde50e048a))
+* **actions:** bump zizmorcore/zizmor-action ([#7](https://github.com/eikendev/tbunread/issues/7)) ([a8a35d2](https://github.com/eikendev/tbunread/commit/a8a35d27d18eb4fefec6f309c6fc361a97bed002))
+* **actions:** bump zizmorcore/zizmor-action ([#9](https://github.com/eikendev/tbunread/issues/9)) ([d09b5fb](https://github.com/eikendev/tbunread/commit/d09b5fb656a734d94664e2e51f309dfb304f32b1))
+
 ## [0.0.12](https://github.com/eikendev/tbunread/compare/v0.0.11...v0.0.12) (2026-09-20)
 
 
